@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261121c">
+  <link rel="stylesheet" href="css/styles.css?v=20261208b">
 </head>
 <body>
 
@@ -78,7 +78,6 @@
         </button>
         <div class="nav-dropdown-menu" role="menu">
           <a href="index.html#about" role="menuitem">About AWTD<span>Mission, vision &amp; 3 operating countries</span></a>
-          <a href="problem.html" role="menuitem">The Why<span>Status Quo vs. AWTD Blueprint</span></a>
           <a href="leadership.html" role="menuitem">Leadership<span>9 seated officers across US, NG, ZA &amp; ET</span></a>
         </div>
       </div>
@@ -126,10 +125,88 @@
       <div class="btns">
         <a class="btn btn-p" href="#elements">Six Model Pillars</a>
         <a class="btn btn-s" href="#journey">The Learner Journey</a>
+        <a class="btn btn-s" href="#blueprint-comparison">Status Quo vs. Blueprint</a>
         <a class="btn btn-s" href="#principles">Operating Principles</a>
       </div>
     </div>
   </header>
+
+  <section class="band reveal" id="blueprint-comparison" aria-labelledby="heading-contrast">
+    <div class="wrap">
+      <div class="why-landscape-top">
+        <div class="problem-narrative">
+          <h2 class="h-sec" id="heading-contrast">How the Model Bridges Education &amp; Work</h2>
+          <p class="lead">Africa's education system and its employers are not speaking. Nigeria's TVET enrolment sits below 10% of tertiary education, while employers report graduates who lack hands-on skills, safety culture, and work-readiness. AWTD replaces passive schooling with practical steps, industry processes, and employer-certified employability assessment.</p>
+        </div>
+
+        <div class="problem-callout">
+          <span class="problem-callout-label">Nigeria Tertiary System Benchmark</span>
+          <strong>&lt;10%</strong>
+          <p>Share of tertiary enrolment in technical and vocational education, despite acute technician shortages across power, manufacturing, transport, and infrastructure.</p>
+        </div>
+      </div>
+
+      <div class="contrast-controls" role="group" aria-label="Filter comparison dimensions">
+        <button type="button" class="filter-btn is-active" data-contrast-dim="all" aria-pressed="true">All Dimensions</button>
+        <button type="button" class="filter-btn" data-contrast-dim="cycle" aria-pressed="false">Cycle Length</button>
+        <button type="button" class="filter-btn" data-contrast-dim="industry" aria-pressed="false">Employer Role</button>
+        <button type="button" class="filter-btn" data-contrast-dim="assessment" aria-pressed="false">Assessment</button>
+        <button type="button" class="filter-btn" data-contrast-dim="curriculum" aria-pressed="false">Curriculum</button>
+        <button type="button" class="filter-btn" data-contrast-dim="workshop" aria-pressed="false">Workshop Ratio</button>
+        <button type="button" class="filter-btn" data-contrast-dim="transition" aria-pressed="false">Job Transition</button>
+      </div>
+
+      <div class="why-landscape-table" role="region" aria-label="Status Quo versus AWTD Blueprint comparison">
+        <article class="why-landscape-card" data-dim="cycle">
+          <span class="why-landscape-dim">Cycle Length</span>
+          <div class="why-landscape-pair">
+            <div class="why-pair-quo"><strong>The Status Quo</strong>Years-long, school-like and theoretical programmes</div>
+            <div class="why-pair-awtd"><strong>AWTD Blueprint</strong>Short-cycle, eight-week stackable modules</div>
+          </div>
+        </article>
+
+        <article class="why-landscape-card" data-dim="industry">
+          <span class="why-landscape-dim">Employer Role</span>
+          <div class="why-landscape-pair">
+            <div class="why-pair-quo"><strong>The Status Quo</strong>Isolated from industry, with no employer co-design</div>
+            <div class="why-pair-awtd"><strong>AWTD Blueprint</strong>Employers co-design competencies from day one</div>
+          </div>
+        </article>
+
+        <article class="why-landscape-card" data-dim="assessment">
+          <span class="why-landscape-dim">Assessment</span>
+          <div class="why-landscape-pair">
+            <div class="why-pair-quo"><strong>The Status Quo</strong>Assessment by written exam only</div>
+            <div class="why-pair-awtd"><strong>AWTD Blueprint</strong>Performance-based portfolios and employer certification</div>
+          </div>
+        </article>
+
+        <article class="why-landscape-card" data-dim="curriculum">
+          <span class="why-landscape-dim">Curriculum</span>
+          <div class="why-landscape-pair">
+            <div class="why-pair-quo"><strong>The Status Quo</strong>Static curricula that don't reflect market demand</div>
+            <div class="why-pair-awtd"><strong>AWTD Blueprint</strong>Built for rapid iteration and replication</div>
+          </div>
+        </article>
+
+        <article class="why-landscape-card" data-dim="workshop">
+          <span class="why-landscape-dim">Delivery Mode</span>
+          <div class="why-landscape-pair">
+            <div class="why-pair-quo"><strong>The Status Quo</strong>TVETs perceived as second-tier and under-resourced</div>
+            <div class="why-pair-awtd"><strong>AWTD Blueprint</strong>Hands-on first: 70% practical training before theory</div>
+          </div>
+        </article>
+
+        <article class="why-landscape-card" data-dim="transition">
+          <span class="why-landscape-dim">Job Transition</span>
+          <div class="why-landscape-pair">
+            <div class="why-pair-quo"><strong>The Status Quo</strong>Long time-to-productivity after hiring</div>
+            <div class="why-pair-awtd"><strong>AWTD Blueprint</strong>Two pathways: job placement or entrepreneurship</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="band band--mid reveal" id="elements" aria-labelledby="heading-elements">
     <div class="wrap">
@@ -217,8 +294,8 @@
             <div class="pipeline-node" aria-hidden="true">5</div>
             <span class="step-n">Stage 5</span>
             <h3>Capstone Validation</h3>
-            <p>A real-world build, repair, or installation project, scored by instructors and employer assessors.</p>
-            <span class="tag">Non-Negotiable Gate</span>
+            <p>A real-world build, repair, or installation project, verified by instructors and employer assessors for certification.</p>
+            <span class="tag tag--gold">Non-Negotiable Gate</span>
           </div>
           <div class="pipeline-stage" role="listitem">
             <div class="pipeline-node" aria-hidden="true">6</div>
@@ -292,7 +369,7 @@
       </div>
       <div class="btns" style="margin-top:0">
         <a class="btn btn-p" href="tracks.html">See Training Tracks →</a>
-        <a class="btn btn-s" href="get-involved.html">Working with AWTD</a>
+        <a class="btn btn-s" href="get-involved.html">Request for Information</a>
       </div>
     </div>
   </section>
@@ -309,14 +386,13 @@
             <span class="mark-sub">Africa Workforce Training &amp; Development</span>
           </div>
         </div>
-        <p>Industry-led, competency-based technical training preparing job-ready technicians across Africa.</p>
+        <p>Industry-led, competency-based technical training delivering job-ready technicians across Africa.</p>
         <p class="strap">Employer-verified skills · Stackable credentials · Employment or enterprise backing</p>
       </div>
 
       <div class="foot-meta">
         <b>Programme</b>
         <a href="index.html#about">About Us</a>
-        <a href="problem.html">The Why</a>
         <a href="model.html">The Model</a>
         <a href="tracks.html">Training Tracks</a>
         <a href="entrepreneurship.html">Entrepreneurship</a>
@@ -335,7 +411,7 @@
         <b>Contact &amp; Inquiries</b>
         <a href="mailto:info@awtd.org" data-config="contact-email">info@awtd.org</a>
         <span>Pilot Hub: <span data-config="pilot-cities">Abuja</span></span>
-        <a href="get-involved.html">Partner &amp; Funder Portal →</a>
+        <a href="get-involved.html">Request for Information →</a>
       </div>
     </div>
 
@@ -348,6 +424,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261121c"></script>
+<script src="js/main.js?v=20261208b"></script>
 </body>
 </html>

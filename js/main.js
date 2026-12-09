@@ -1090,6 +1090,305 @@
     });
   }
 
+  /* ---- 10. Operating Locations Clickable Cards & Scalable Dropdown (Section 3.6) ---- */
+  function initCountryLocations() {
+    var LOCATIONS = [
+      {
+        id: 'us',
+        label: 'United States',
+        role: 'Jurisdiction 01 · Corporate & Fiduciary Seat',
+        summary: 'Board governance, corporate compliance for Africa Workforce Training & Development, Inc., international donor stewardship, and diaspora institutional partnerships.',
+        href: 'leadership.html'
+      },
+      {
+        id: 'ng',
+        label: 'Nigeria (Abuja)',
+        role: 'Jurisdiction 02 · Pilot Operations',
+        summary: 'Launch site for the March 2027 Abuja pilot cohort (Electrical and Welding), employer advisory coalitions, and NBTE/regulatory qualification alignment.',
+        href: 'pilot.html'
+      },
+      {
+        id: 'za',
+        label: 'South Africa',
+        role: 'Jurisdiction 03 · Regional Standards & Scale',
+        summary: 'Cross-continental TVET competency benchmarking, master trainer standards, quality assurance systems, and packaging of the AWTD Replication Kit.',
+        href: 'model.html'
+      }
+    ];
+
+    var selectEl = document.getElementById('countryLocationSelect');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.country-card--interactive'));
+    var banner = document.getElementById('countryDetailBanner');
+    if (cards.length === 0 && !selectEl) return;
+
+    if (selectEl && selectEl.options.length <= 1) {
+      LOCATIONS.forEach(function (loc) {
+        var opt = document.createElement('option');
+        opt.value = loc.id;
+        opt.textContent = loc.label;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function selectCountry(countryId) {
+      var match = LOCATIONS.find(function (l) { return l.id === countryId; });
+      cards.forEach(function (card) {
+        var isMatch = card.getAttribute('data-country-id') === countryId;
+        card.classList.toggle('is-selected', isMatch);
+        card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+      if (selectEl && match) {
+        selectEl.value = match.id;
+      }
+      if (banner && match) {
+        banner.hidden = false;
+        banner.innerHTML =
+          '<strong>' + match.label + ' — ' + match.role + ':</strong> ' + match.summary +
+          ' <a href="' + match.href + '" style="color:var(--forest);font-weight:700;margin-left:6px;text-decoration:underline">View details →</a>';
+      }
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        selectCountry(card.getAttribute('data-country-id'));
+      });
+    });
+
+    if (selectEl) {
+      selectEl.addEventListener('change', function () {
+        if (selectEl.value) {
+          selectCountry(selectEl.value);
+        }
+      });
+    }
+  }
+
+  /* ---- 11. Section 4.3 Blue Theme Meeting Variations & Side-by-Side Comparison ---- */
+  function initBlueThemeMeetingController() {
+    var THEMES = {
+      light: {
+        name: '1. Light Blue',
+        primary: '#1E78B4',
+        deep: '#135382',
+        tint: '#F2F8FD',
+        note: 'Airy, crisp light blue tested against pure white.'
+      },
+      medium: {
+        name: '2. Medium Blue',
+        primary: '#145DA0',
+        deep: '#0C3B6B',
+        tint: '#EFF5FC',
+        note: 'Balanced professional blue on white (default).'
+      },
+      strong: {
+        name: '3. Stronger Blue',
+        primary: '#0B3B6B',
+        deep: '#072748',
+        tint: '#E8F1FA',
+        note: 'Stronger high-contrast executive blue on white.'
+      }
+    };
+
+    var root = document.documentElement;
+    var activeTheme = 'medium';
+
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var qTheme = params.get('theme');
+      if (qTheme && THEMES[qTheme]) {
+        activeTheme = qTheme;
+        localStorage.setItem('awtd-blue-theme', qTheme);
+      } else {
+        var stored = localStorage.getItem('awtd-blue-theme');
+        if (stored && THEMES[stored]) activeTheme = stored;
+      }
+      if (params.get('clean') === '1') {
+        root.setAttribute('data-blue-theme', activeTheme);
+        return;
+      }
+    } catch (e) {}
+
+    function applyTheme(key) {
+      if (!THEMES[key]) key = 'medium';
+      activeTheme = key;
+      root.setAttribute('data-blue-theme', key);
+      try {
+        localStorage.setItem('awtd-blue-theme', key);
+      } catch (e) {}
+      document.querySelectorAll('.awtd-palette-btn').forEach(function (b) {
+        var isCurrent = b.getAttribute('data-theme-choice') === key;
+        b.classList.toggle('is-active', isCurrent);
+        b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+    }
+
+    applyTheme(activeTheme);
+
+    var bar = document.createElement('aside');
+    bar.className = 'awtd-palette-bar';
+    bar.setAttribute('aria-label', 'Blue Theme Meeting Variations');
+    bar.innerHTML =
+      '<span class="awtd-palette-label">Blue on White</span>' +
+      '<button type="button" class="awtd-palette-btn" data-theme-choice="light"><span class="awtd-swatch-dot" style="background:#1E78B4"></span>Light</button>' +
+      '<button type="button" class="awtd-palette-btn" data-theme-choice="medium"><span class="awtd-swatch-dot" style="background:#145DA0"></span>Medium</button>' +
+      '<button type="button" class="awtd-palette-btn" data-theme-choice="strong"><span class="awtd-swatch-dot" style="background:#0B3B6B"></span>Stronger</button>' +
+      '<button type="button" class="awtd-palette-compare-btn" id="awtdCompareBluesBtn">Compare Side-by-Side</button>' +
+      '<button type="button" class="awtd-palette-close-btn" id="awtdClosePaletteBar" aria-label="Hide colour switcher">×</button>';
+    document.body.appendChild(bar);
+
+    var modal = document.createElement('div');
+    modal.className = 'modal-backdrop';
+    modal.id = 'paletteCompareBackdrop';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'paletteCompareTitle');
+    modal.innerHTML =
+      '<div class="modal" style="max-width:860px;width:94vw">' +
+      '  <div class="modal-eyebrow">Meeting Comparison · Section 4.3</div>' +
+      '  <h3 id="paletteCompareTitle">Three Blue Variations Against White</h3>' +
+      '  <p style="margin-bottom:8px">Clean white background with dominant blue progression, gold accents (industry &amp; commerce), and green accents (sustainability &amp; green skills).</p>' +
+      '  <div class="palette-compare-grid">' +
+      Object.keys(THEMES).map(function (k) {
+        var t = THEMES[k];
+        return (
+          '<div class="palette-sample-card">' +
+          '  <div class="palette-sample-header" style="background:linear-gradient(145deg,' + t.primary + ' 0%,' + t.deep + ' 100%)">' +
+          '    <strong>' + t.name + '</strong>' +
+          '    <span>Primary ' + t.primary + ' · Deep ' + t.deep + '</span>' +
+          '  </div>' +
+          '  <div class="palette-sample-body">' +
+          '    <div class="palette-sample-tint" style="background:' + t.tint + ';border:1px solid ' + t.primary + '33">' + t.note + '</div>' +
+          '    <div class="palette-sample-accents">' +
+          '      <span class="tag tag--gold">Gold · Industry</span>' +
+          '      <span class="tag tag--green">Green · Green Skills</span>' +
+          '    </div>' +
+          '    <button type="button" class="palette-sample-apply" data-apply-theme="' + k + '" style="background:' + t.primary + '">Preview Live Site in ' + t.name + '</button>' +
+          '  </div>' +
+          '</div>'
+        );
+      }).join('') +
+      '  </div>' +
+      '  <div class="modal-actions" style="margin-top:20px">' +
+      '    <button type="button" class="btn btn-s" id="paletteCompareClose">Close</button>' +
+      '  </div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    applyTheme(activeTheme);
+
+    bar.querySelectorAll('.awtd-palette-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyTheme(btn.getAttribute('data-theme-choice'));
+      });
+    });
+
+    var closeBarBtn = document.getElementById('awtdClosePaletteBar');
+    if (closeBarBtn) {
+      closeBarBtn.addEventListener('click', function () {
+        bar.style.display = 'none';
+      });
+    }
+
+    function openCompare() {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeCompare() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    var compareBtn = document.getElementById('awtdCompareBluesBtn');
+    if (compareBtn) compareBtn.addEventListener('click', openCompare);
+
+    var closeModalBtn = document.getElementById('paletteCompareClose');
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeCompare);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeCompare();
+      var applyBtn = e.target.closest ? e.target.closest('[data-apply-theme]') : null;
+      if (applyBtn) {
+        applyTheme(applyBtn.getAttribute('data-apply-theme'));
+        closeCompare();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeCompare();
+      }
+    });
+  }
+
+  /* ---- 12. Data Protection Note & Footer Modal (Section 7) ---- */
+  function initDataProtectionModal() {
+    var modal = document.createElement('div');
+    modal.className = 'modal-backdrop';
+    modal.id = 'privacyModalBackdrop';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'privacyModalTitle');
+    modal.innerHTML =
+      '<div class="modal">' +
+      '  <div class="modal-eyebrow">Data Protection Note</div>' +
+      '  <h3 id="privacyModalTitle">How AWTD Handles Form Submissions</h3>' +
+      '  <p>Through our online request, employer, entrepreneurship, and paper-submission forms, AWTD collects only the contact details and project notes you choose to submit (such as your name, organisation, email address, phone number, and enquiry details).</p>' +
+      '  <p style="margin-top:10px">Submissions are recorded securely in AWTD’s administrative spreadsheet solely to respond to enquiries, coordinate employer demand mapping, or review programme applications, and are accessed only by authorised AWTD leadership and programme officers.</p>' +
+      '  <p style="margin-top:10px">We do not sell or share your information with third-party marketers; to update or request removal of your details at any time, please email <a href="mailto:' + AWTD_CONFIG.contactEmail + '" style="color:var(--forest);font-weight:700">' + AWTD_CONFIG.contactEmail + '</a>.</p>' +
+      '  <div class="modal-actions">' +
+      '    <button type="button" class="btn btn-p" id="privacyModalClose">Close</button>' +
+      '  </div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    function openPrivacy() {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closePrivacy() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    var footBase = document.querySelector('.foot-base');
+    if (footBase && !footBase.querySelector('.foot-privacy-link')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'foot-privacy-link';
+      btn.textContent = 'Data Protection';
+      btn.addEventListener('click', openPrivacy);
+      var firstSpan = footBase.querySelector('span');
+      if (firstSpan) {
+        firstSpan.appendChild(document.createTextNode(' · '));
+        firstSpan.appendChild(btn);
+      } else {
+        footBase.appendChild(btn);
+      }
+    }
+
+    document.querySelectorAll('[data-open-privacy]').forEach(function (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        openPrivacy();
+      });
+    });
+
+    var closeBtn = document.getElementById('privacyModalClose');
+    if (closeBtn) closeBtn.addEventListener('click', closePrivacy);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closePrivacy();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closePrivacy();
+      }
+    });
+  }
+
   /* ---- Initialize on DOMContentLoaded ---- */
   function init() {
     initConfigBindings();
@@ -1100,6 +1399,9 @@
     initDocumentModal();
     initInquiryForm();
     initPortalForms();
+    initCountryLocations();
+    initBlueThemeMeetingController();
+    initDataProtectionModal();
     initAnimations();
   }
 
