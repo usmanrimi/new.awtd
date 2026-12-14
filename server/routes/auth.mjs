@@ -160,7 +160,7 @@ export async function handleLogin(req) {
   }
 
   await query(`UPDATE staff_users SET last_login_at = NOW(), updated_at = NOW() WHERE id = $1`, [user.id]);
-  const session = await createSession(user.id, req);
+  const session = await createSession(user.id, req, Boolean(body.rememberMe));
 
   await logAudit({
     actor: user,

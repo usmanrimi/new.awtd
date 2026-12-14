@@ -394,23 +394,58 @@ function renderAuthScreen(status) {
 
   card.innerHTML = `
     <h2>Staff Sign In</h2>
-    <p>Enter your authorised AWTD credentials to access the Operations &amp; Management Portal.</p>
+    <p>Sign in with your AWTD work email and password.</p>
     <div id="authErr" class="alert alert--error" hidden></div>
     <form id="loginForm">
-      <div class="field"><label>Work Email</label><input name="email" type="email" required placeholder="name@awtd.org" autocomplete="email"></div>
-      <div class="field"><label>Password</label><input name="password" type="password" required autocomplete="current-password"></div>
-      <button type="submit" class="btn-primary" style="width:100%">Sign In to Portal →</button>
+      <div class="field">
+        <label for="loginEmail">Work Email</label>
+        <input id="loginEmail" name="email" type="email" required placeholder="name@awtd.org" autocomplete="email" autofocus>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="pw-wrap">
+          <input id="loginPassword" name="password" type="password" required placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" id="togglePwBtn" class="pw-toggle" aria-label="Show password">Show</button>
+        </div>
+      </div>
+      <label class="perm-check" style="margin-bottom:16px">
+        <input type="checkbox" name="rememberMe" value="1" checked>
+        <span>Keep me signed in on this browser (30 days)</span>
+      </label>
+      <button type="submit" id="loginSubmitBtn" class="btn-primary" style="width:100%;padding:11px 16px">Sign In →</button>
     </form>`;
+
+  const togglePwBtn = document.getElementById('togglePwBtn');
+  const pwInput = document.getElementById('loginPassword');
+  togglePwBtn.onclick = () => {
+    const isHidden = pwInput.type === 'password';
+    pwInput.type = isHidden ? 'text' : 'password';
+    togglePwBtn.textContent = isHidden ? 'Hide' : 'Show';
+  };
+
   document.getElementById('loginForm').onsubmit = async (e) => {
     e.preventDefault();
     const errBox = document.getElementById('authErr');
+    const submitBtn = document.getElementById('loginSubmitBtn');
     errBox.hidden = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in…';
+    const fd = new FormData(e.target);
     try {
-      await api('/api/admin/auth/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target).entries()) });
+      await api('/api/admin/auth/login', {
+        method: 'POST',
+        body: {
+          email: String(fd.get('email') || '').trim(),
+          password: String(fd.get('password') || ''),
+          rememberMe: fd.get('rememberMe') === '1'
+        }
+      });
       bootstrap();
     } catch (err) {
       errBox.textContent = err.message;
       errBox.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign In →';
     }
   };
 }

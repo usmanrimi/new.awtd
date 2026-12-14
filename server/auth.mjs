@@ -88,11 +88,12 @@ export function getClientMeta(req) {
   };
 }
 
-export async function createSession(userId, req) {
+export async function createSession(userId, req, rememberMe = false) {
   const rawToken = generateRandomToken(32);
   const tokenHash = sha256(rawToken);
   const { ip, userAgent } = getClientMeta(req);
-  const expiresAt = new Date(Date.now() + SESSION_TTL_HOURS * 3600 * 1000);
+  const ttlHours = rememberMe ? 24 * 30 : SESSION_TTL_HOURS;
+  const expiresAt = new Date(Date.now() + ttlHours * 3600 * 1000);
 
   await query(
     `INSERT INTO admin_sessions (user_id, token_hash, ip_address, user_agent, expires_at)
@@ -105,7 +106,7 @@ export async function createSession(userId, req) {
 
   return {
     rawToken,
-    cookie: serializeSessionCookie(rawToken, SESSION_TTL_HOURS * 3600),
+    cookie: serializeSessionCookie(rawToken, ttlHours * 3600),
     expiresAt: expiresAt.toISOString()
   };
 }
