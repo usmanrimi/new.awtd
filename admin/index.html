@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-blue-theme="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AWTD Operations &amp; Super Admin Portal</title>
+  <link rel="icon" type="image/png" href="/04%20Logos/awtd-logo-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css?v=20261214">
+</head>
+<body>
+  <!-- Auth / Setup Gate -->
+  <div id="authGate" class="auth-gate" hidden>
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <img src="/04%20Logos/awtd-logo-transparent.png" alt="AWTD Official Logo" width="56" height="56">
+        <div>
+          <span class="auth-brand-kicker">Africa Workforce Training &amp; Development</span>
+          <h1>Management &amp; Operations Portal</h1>
+        </div>
+      </div>
+
+      <div id="authCardBody" class="auth-card"></div>
+
+      <div class="auth-footer">
+        <a href="/">← Return to Public Website</a>
+        <span>Authorised AWTD Personnel Only</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Authenticated Portal -->
+  <div id="portalShell" class="portal-shell" hidden>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="portalSidebar" class="sidebar" aria-label="Administrative Navigation">
+      <div class="sidebar-brand">
+        <a href="/admin" class="sidebar-brand-link" data-nav="overview">
+          <img src="/04%20Logos/awtd-logo-transparent.png" alt="AWTD Logo" width="42" height="42">
+          <div>
+            <strong>AWTD Portal</strong>
+            <span>Operations &amp; Admin</span>
+          </div>
+        </a>
+        <button type="button" id="sidebarCloseBtn" class="icon-btn sidebar-close" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-foot">
+        <a href="/" target="_blank" rel="noopener" class="sidebar-public-link">↗ View Public Website</a>
+        <div class="sidebar-user-chip" id="sidebarUserChip"></div>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarOpenBtn" class="icon-btn mobile-only" aria-label="Open navigation">☰</button>
+          <div>
+            <h2 id="viewHeading" class="topbar-title">Dashboard Overview</h2>
+            <span id="viewSubtitle" class="topbar-sub">Live institutional metrics and operations</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="refreshViewBtn" class="btn-ghost btn-sm" title="Refresh live data">↻ Refresh</button>
+
+          <div class="popover-anchor">
+            <button type="button" id="notifTriggerBtn" class="icon-btn notif-btn" aria-haspopup="true" aria-expanded="false" aria-label="Notification Centre">
+              <span aria-hidden="true">🔔</span>
+              <span id="notifBadge" class="notif-badge" hidden>0</span>
+            </button>
+            <div id="notifPopover" class="notif-popover" hidden>
+              <div class="notif-popover-head">
+                <strong>Notifications</strong>
+                <button type="button" id="markAllReadBtn" class="link-btn">Mark all read</button>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <div class="popover-anchor">
+            <button type="button" id="profileTriggerBtn" class="profile-trigger" aria-haspopup="true" aria-expanded="false">
+              <span id="profileInitials" class="avatar-circle">SA</span>
+              <span class="profile-trigger-meta">
+                <strong id="profileName">—</strong>
+                <small id="profileRole">—</small>
+              </span>
+            </button>
+            <div id="profilePopover" class="profile-popover" hidden>
+              <button type="button" id="openProfileBtn" class="menu-item">Account &amp; Password Settings</button>
+              <button type="button" id="logoutBtn" class="menu-item menu-item--danger">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="portalContent" class="portal-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden>
+    <section id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer-head">
+        <div>
+          <span id="drawerKicker" class="drawer-kicker"></span>
+          <h3 id="drawerTitle">Details</h3>
+        </div>
+        <button type="button" id="drawerCloseBtn" class="icon-btn" aria-label="Close panel">✕</button>
+      </header>
+      <div id="drawerBody" class="drawer-body"></div>
+    </section>
+  </div>
+
+  <!-- Modal Dialog Host -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head">
+        <h3 id="modalTitle">Action</h3>
+        <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="Close dialog">✕</button>
+      </header>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <script type="module" src="/admin/admin.js?v=20261214"></script>
+</body>
+</html>

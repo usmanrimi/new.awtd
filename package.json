@@ -1,0 +1,21 @@
+{
+  "name": "awtd-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Africa Workforce Training & Development (AWTD) Public Website & Super Admin Management Portal",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "migrate": "node scripts/migrate.mjs",
+    "dev:local": "node scripts/local-dev-server.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0",
+    "@vercel/functions": "^2.0.0",
+    "dotenv": "^16.4.7",
+    "nodemailer": "^6.10.0",
+    "pg": "^8.14.1"
+  }
+}

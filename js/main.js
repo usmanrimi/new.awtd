@@ -531,8 +531,11 @@
       }
       if (!matched) {
         select.value = 'Brief / Position Paper Request';
+        var docTitle = topicValue.replace('Document Request: ', '');
+        var formEl = document.getElementById('awtdInquiryForm');
+        if (formEl) formEl.setAttribute('data-requested-doc', docTitle);
         if (message && !message.value) {
-          message.value = 'Please notify me when "' + topicValue.replace('Document Request: ', '') + '" is cleared for release.';
+          message.value = 'Please notify me when "' + docTitle + '" is cleared for release.';
         }
       }
     }
@@ -653,47 +656,56 @@
 
       updateInquiryLedgerUI();
 
-      var endpoint = AWTD_CONFIG.googleSheetsEndpoint || AWTD_CONFIG.formEndpoint;
-      if (endpoint) {
+      var requestedDoc = form.getAttribute('data-requested-doc') || '';
+      var isBlueprint = Boolean(requestedDoc) || role === 'Brief / Position Paper Request';
+      var payload = {
+        timestamp: entry.timestamp,
+        formType: isBlueprint ? 'blueprint_request' : 'enquiry',
+        name: name,
+        organisation: org,
+        email: email,
+        role: role,
+        requestedDocument: requestedDoc,
+        message: msg,
+        pageUrl: window.location.href
+      };
+
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = 'Submitting your request...';
+      }
+
+      fetch('/api/public/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+          return data;
+        });
+      }).then(function (result) {
+        /* Optional non-blocking mirror to legacy Google Sheets endpoint if configured */
+        var mirrorEndpoint = AWTD_CONFIG.googleSheetsEndpoint || AWTD_CONFIG.formEndpoint;
+        if (mirrorEndpoint) {
+          fetch(mirrorEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.assign({}, payload, { formType: isBlueprint ? 'Blueprint Request' : 'Enquiry' }))
+          }).catch(function () {});
+        }
+        form.reset();
+        form.removeAttribute('data-requested-doc');
         if (statusEl) {
           statusEl.classList.remove('is-error');
-          statusEl.textContent = 'Submitting your enquiry...';
+          statusEl.textContent = result.message || 'Thank you for contacting AWTD. Your request has been received.';
         }
-        fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            timestamp: entry.timestamp,
-            formType: 'Enquiry',
-            name: name,
-            organisation: org,
-            email: email,
-            role: role,
-            message: msg,
-            pageUrl: window.location.href
-          })
-        }).then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json().catch(function () { return { status: 'ok' }; });
-        }).then(function (result) {
-          if (result && result.status === 'error') throw new Error(result.message || 'Sheet error');
-          form.reset();
-          if (statusEl) {
-            statusEl.classList.remove('is-error');
-            statusEl.textContent = 'Thank you for contacting AWTD. Your enquiry has been received.';
-          }
-        }).catch(function () {
-          if (statusEl) {
-            statusEl.classList.add('is-error');
-            statusEl.textContent = 'Could not reach the Google Sheet endpoint. Please check your connection or email ' + AWTD_CONFIG.contactEmail + '.';
-          }
-        });
-      } else {
+      }).catch(function (err) {
         if (statusEl) {
           statusEl.classList.add('is-error');
-          statusEl.textContent = 'Google Sheets Web App endpoint is not yet connected. Please configure AWTD_CONFIG.googleSheetsEndpoint.';
+          statusEl.textContent = (err && err.message ? err.message + ' ' : '') + 'Please try again or email ' + AWTD_CONFIG.contactEmail + '.';
         }
-      }
+      });
     });
   }
 
@@ -784,39 +796,46 @@
           }
         } catch (err) {}
 
-        var endpoint = AWTD_CONFIG.googleSheetsEndpoint || AWTD_CONFIG.formEndpoint;
-        if (endpoint) {
+        var portalFormType =
+          cfg.formId === 'entrepreneurshipForm' ? 'entrepreneurship'
+            : cfg.formId === 'employerNeedsForm' ? 'employer_needs'
+              : 'academic_paper';
+
+        if (statusEl) {
+          statusEl.classList.remove('is-error');
+          statusEl.textContent = 'Submitting your request...';
+        }
+
+        var apiPayload = Object.assign({ formType: portalFormType, pageUrl: window.location.href }, entry);
+        fetch('/api/public/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(apiPayload)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+            return data;
+          });
+        }).then(function (result) {
+          var mirrorEndpoint = AWTD_CONFIG.googleSheetsEndpoint || AWTD_CONFIG.formEndpoint;
+          if (mirrorEndpoint) {
+            fetch(mirrorEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(Object.assign({ pageUrl: window.location.href }, entry))
+            }).catch(function () {});
+          }
+          form.reset();
           if (statusEl) {
             statusEl.classList.remove('is-error');
-            statusEl.textContent = 'Submitting your application...';
+            statusEl.textContent = result.message || 'Thank you. Your submission has been received successfully.';
           }
-          var sheetPayload = Object.assign({ pageUrl: window.location.href }, entry);
-          fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(sheetPayload)
-          }).then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json().catch(function () { return { status: 'ok' }; });
-          }).then(function (result) {
-            if (result && result.status === 'error') throw new Error(result.message || 'Sheet error');
-            form.reset();
-            if (statusEl) {
-              statusEl.classList.remove('is-error');
-              statusEl.textContent = 'Thank you. Your application has been submitted successfully.';
-            }
-          }).catch(function () {
-            if (statusEl) {
-              statusEl.classList.add('is-error');
-              statusEl.textContent = 'Could not reach the Google Sheet endpoint. Please check your connection or email ' + AWTD_CONFIG.contactEmail + '.';
-            }
-          });
-        } else {
+        }).catch(function (err) {
           if (statusEl) {
             statusEl.classList.add('is-error');
-            statusEl.textContent = 'Google Sheets Web App endpoint is not yet connected. Please configure AWTD_CONFIG.googleSheetsEndpoint.';
+            statusEl.textContent = (err && err.message ? err.message + ' ' : '') + 'Please try again or email ' + AWTD_CONFIG.contactEmail + '.';
           }
-        }
+        });
       });
     });
   }

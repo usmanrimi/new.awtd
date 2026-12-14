@@ -4,3 +4,11 @@
 # Temporary / Scratch
 *.tmp
 *.log
+
+# Node & Local Environment Secrets
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel
+uploads-dev/
