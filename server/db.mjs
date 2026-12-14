@@ -1,7 +1,10 @@
 import { Pool } from 'pg';
 import { attachDatabasePool } from '@vercel/functions';
+import { SCHEMA_SQL } from './schema-sql.mjs';
 
 let _pool = null;
+let _schemaReady = false;
+let _schemaPromise = null;
 
 function resolveConnectionString() {
   return (
@@ -48,6 +51,30 @@ export function getPool() {
   }
 
   return _pool;
+}
+
+export async function ensureSchema() {
+  if (_schemaReady || !isDatabaseConfigured()) return;
+  if (_schemaPromise) return _schemaPromise;
+  _schemaPromise = (async () => {
+    const pool = getPool();
+    try {
+      await pool.query(`SELECT 1 FROM staff_users LIMIT 1`);
+      _schemaReady = true;
+    } catch (err) {
+      if (err && (err.code === '42P01' || String(err.message || '').includes('does not exist'))) {
+        await pool.query(SCHEMA_SQL);
+        _schemaReady = true;
+      } else {
+        throw err;
+      }
+    }
+  })();
+  try {
+    await _schemaPromise;
+  } finally {
+    _schemaPromise = null;
+  }
 }
 
 export async function query(text, params = []) {

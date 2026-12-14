@@ -1,3 +1,4 @@
+import { ensureSchema, isDatabaseConfigured } from '../server/db.mjs';
 import { getAuthenticatedUser } from '../server/auth.mjs';
 import { hasPermission } from '../server/rbac.mjs';
 import { errorResponse } from '../server/http.mjs';
@@ -84,6 +85,10 @@ export async function routeRequest(req) {
     const url = new URL(req.url);
     const pathname = url.pathname.replace(/\/+$/, '') || '/';
     const method = req.method.toUpperCase();
+
+    if (isDatabaseConfigured()) {
+      await ensureSchema();
+    }
 
     /* ---- Public Website Endpoints ---- */
     if (pathname === '/api/public/health' && method === 'GET') {
