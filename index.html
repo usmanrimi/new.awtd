@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-blue-theme="medium">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261209a">
+  <link rel="stylesheet" href="css/styles.css?v=20261214b">
 </head>
 <body>
 
@@ -59,10 +59,9 @@
 <!-- ── PRIMARY NAVIGATION ────────────────────────────────────── -->
 <nav class="nav" aria-label="Primary Navigation">
   <div class="wrap nav-in">
-    <a class="mark" href="index.html" aria-label="AWTD, Africa Workforce Training & Development Home">
+    <a class="mark" href="index.html" aria-label="Africa Workforce Training and Development Home">
       <img class="mark-seal" src="04%20Logos/awtd-logo-transparent.png" alt="Official AWTD Logo" width="68" height="68">
       <div class="mark-text">
-        <span class="mark-glyph"><em>A</em>WTD</span>
         <span class="mark-sub">Africa Workforce Training &amp; Development</span>
       </div>
     </a>
@@ -117,48 +116,66 @@
 <main id="mainContent">
 
   <!-- ── HERO ──────────────────────────────────────────────────── -->
-  <header class="hero" id="top">
-    <div class="wrap">
-      <div class="hero-editorial">
-        <div class="hero-copy">
-          <h1>Technical skills that create jobs.<em>Employer-verified. Career-ready.</em></h1>
-          <p class="hero-lead">Industry-led hands-on technical training, verified through practical credentials. Job-ready technicians across two separate pathways: employment and entrepreneurship.</p>
-          <div class="btns">
-            <a class="btn btn-p" href="pilot.html">Abuja Pilot (March 2027)</a>
-            <a class="btn btn-s" href="entrepreneurship.html">Entrepreneurship Track →</a>
-          </div>
-        </div>
-
-        <div class="hero-frame">
-          <div class="hero-plate">
-            <img class="hero-photo" src="05%20Images/hero-workshop.jpg" alt="Technical trainees wiring an industrial electrical distribution panel and solar inverter under instructor competency supervision" width="800" height="540">
-            <div class="hero-caption-bar">
-              <div class="hero-caption-meta">
-                <strong>Industry-Led Technical Competency</strong>
-                <span>70% Practical Training · Employer Certified</span>
-              </div>
+  <header class="hero hero--wave" id="top">
+    <div class="hero-stage">
+      <div class="wrap">
+        <div class="hero-editorial hero-editorial--centered">
+          <div class="hero-copy">
+            <h1>Technical skills that create jobs. <em>Employer-verified. Career-ready.</em></h1>
+            <p class="hero-lead">Industry-led hands-on technical training, verified through practical credentials. Job-ready technicians across two separate pathways: employment and entrepreneurship.</p>
+            <div class="btns hero-actions">
+              <a class="btn btn-p" href="pilot.html">Abuja Pilot (March 2027)</a>
+              <a class="btn btn-s" href="entrepreneurship.html">Entrepreneurship Track →</a>
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- 4-Column Value-Proposition Programme Ledger -->
-      <div class="stats-ledger" aria-label="Key Value Propositions">
-        <div class="stat-cell">
-          <b>Free</b>
-          <span>To attend the Abuja pilot (no stipend or transport provided)</span>
-        </div>
-        <div class="stat-cell">
-          <b data-stat-target="20" data-stat-suffix="">20</b>
-          <span>Trainees in one focused Abuja pilot cohort</span>
-        </div>
-        <div class="stat-cell">
-          <b>≥70%</b>
-          <span>Placement target or 3-month entrepreneurship backing</span>
-        </div>
-        <div class="stat-cell">
-          <b data-stat-target="0" data-stat-suffix="">0</b>
-          <span>Safety incident tolerance gate</span>
+    <!-- Seamless Semi-Transparent Flowing Wave Band housing the 4 Key Value Propositions -->
+    <div class="hero-wave-band">
+      <svg class="hero-wave-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="awtdHeroWaveGrad" x1="0%" y1="0%" x2="100%" y2="25%">
+            <stop offset="0%" stop-color="#0C3B6B" stop-opacity="0.78"/>
+            <stop offset="52%" stop-color="#145DA0" stop-opacity="0.68"/>
+            <stop offset="100%" stop-color="#1F74C0" stop-opacity="0.72"/>
+          </linearGradient>
+          <linearGradient id="awtdHeroWaveVeil" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#145DA0" stop-opacity="0.16"/>
+            <stop offset="50%" stop-color="#1F74C0" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#0C3B6B" stop-opacity="0.18"/>
+          </linearGradient>
+        </defs>
+        <!-- Subtle ambient translucent secondary wave behind the main curve -->
+        <path class="hero-wave-accent" d="M0,26 C270,104 560,78 850,30 C1085,-8 1295,6 1440,50 L1440,322 C1285,274 1075,264 835,308 C550,358 270,348 0,278 Z" fill="url(#awtdHeroWaveVeil)"></path>
+        <!-- Seamless white lower sweep transitioning cleanly into About Us -->
+        <path class="hero-wave-bottom-fill" d="M0,286 C270,354 550,342 840,296 C1080,258 1290,266 1440,312 L1440,360 L0,360 Z"></path>
+        <!-- Main unified semi-transparent Medium Blue curved ribbon (zero seams, zero top stroke) -->
+        <path class="hero-wave-ribbon" d="M0,44 C270,114 555,90 845,42 C1080,4 1290,16 1440,62 L1440,312 C1290,266 1080,258 840,296 C550,342 270,354 0,286 Z" fill="url(#awtdHeroWaveGrad)"></path>
+      </svg>
+
+      <div class="hero-wave-inner">
+        <div class="wrap">
+          <!-- 4-Column Value-Proposition Programme Ledger -->
+          <div class="stats-ledger hero-stats" aria-label="Key Value Propositions">
+            <div class="stat-cell">
+              <b>Free</b>
+              <span>To attend the Abuja pilot (no stipend or transport provided)</span>
+            </div>
+            <div class="stat-cell">
+              <b data-stat-target="20" data-stat-suffix="">20</b>
+              <span>Trainees in one focused Abuja pilot cohort</span>
+            </div>
+            <div class="stat-cell">
+              <b>≥70%</b>
+              <span>Placement target or 3-month entrepreneurship backing</span>
+            </div>
+            <div class="stat-cell">
+              <b data-stat-target="0" data-stat-suffix="">0</b>
+              <span>Safety incident tolerance gate</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -198,20 +215,17 @@
           </div>
         </div>
 
-        <div>
-          <div class="country-toolbar">
-            <label class="country-toolbar-label" for="countryLocationSelect">Operating Locations</label>
-            <select id="countryLocationSelect" class="country-select" aria-label="Select operating location">
-              <option value="">Select a country…</option>
-            </select>
+        <div class="country-showcase">
+          <div class="country-showcase-head">
+            <span class="country-showcase-kicker">Operating Locations</span>
+            <span class="country-showcase-hint">Select a country to explore</span>
           </div>
 
-          <div class="country-strip" role="list" aria-label="Three Operating Countries">
-            <button type="button" class="country-card country-card--interactive" data-country-id="us" role="listitem" aria-pressed="false">
-              <span class="k">Jurisdiction 01 · Corporate &amp; Fiduciary Seat</span>
-              <div class="country-card-head">
-                <div class="country-title-wrap">
-                  <svg class="country-flag" viewBox="0 0 32 22" width="32" height="22" aria-hidden="true">
+          <div class="country-selector-list" role="tablist" aria-label="Three Operating Countries">
+            <button type="button" class="country-selector-btn is-active" id="country-tab-us" data-country-id="us" role="tab" aria-selected="true" aria-controls="country-panel-us" tabindex="0">
+              <span class="country-selector-main">
+                <span class="country-flag-frame" aria-hidden="true">
+                  <svg class="country-flag country-flag--xl" viewBox="0 0 32 22" width="52" height="36" aria-hidden="true">
                     <rect width="32" height="22" rx="3" fill="#FFFFFF"/>
                     <rect y="0" width="32" height="2" fill="#B22234"/>
                     <rect y="4" width="32" height="2" fill="#B22234"/>
@@ -229,34 +243,42 @@
                     <circle cx="7" cy="9" r="0.8" fill="#FFFFFF"/>
                     <circle cx="10.5" cy="9" r="0.8" fill="#FFFFFF"/>
                   </svg>
-                  <h4>United States</h4>
-                </div>
-                <span class="country-card-arrow" aria-hidden="true">→</span>
-              </div>
-              <p>Board governance, corporate compliance for Africa Workforce Training &amp; Development, Inc., international donor stewardship, and diaspora institutional partnerships.</p>
+                </span>
+                <span class="country-selector-copy">
+                  <span class="country-selector-name">United States</span>
+                  <span class="country-selector-sub">Corporate &amp; Fiduciary Seat</span>
+                </span>
+              </span>
+              <span class="country-selector-meta">
+                <span class="country-selector-code">01</span>
+                <span class="country-selector-chevron" aria-hidden="true">→</span>
+              </span>
             </button>
 
-            <button type="button" class="country-card country-card--interactive" data-country-id="ng" role="listitem" aria-pressed="false">
-              <span class="k">Jurisdiction 02 · Pilot Operations</span>
-              <div class="country-card-head">
-                <div class="country-title-wrap">
-                  <svg class="country-flag" viewBox="0 0 32 22" width="32" height="22" aria-hidden="true">
+            <button type="button" class="country-selector-btn" id="country-tab-ng" data-country-id="ng" role="tab" aria-selected="false" aria-controls="country-panel-ng" tabindex="-1">
+              <span class="country-selector-main">
+                <span class="country-flag-frame" aria-hidden="true">
+                  <svg class="country-flag country-flag--xl" viewBox="0 0 32 22" width="52" height="36" aria-hidden="true">
                     <rect width="10.7" height="22" fill="#008751"/>
                     <rect x="10.7" width="10.6" height="22" fill="#FFFFFF"/>
                     <rect x="21.3" width="10.7" height="22" fill="#008751"/>
                   </svg>
-                  <h4>Nigeria (<span data-config="pilot-cities">Abuja</span>)</h4>
-                </div>
-                <span class="country-card-arrow" aria-hidden="true">→</span>
-              </div>
-              <p>Launch site for the March 2027 Abuja pilot cohort (Electrical and Welding), employer advisory coalitions, and NBTE/regulatory qualification alignment.</p>
+                </span>
+                <span class="country-selector-copy">
+                  <span class="country-selector-name">Nigeria (<span data-config="pilot-cities">Abuja</span>)</span>
+                  <span class="country-selector-sub">Pilot Operations</span>
+                </span>
+              </span>
+              <span class="country-selector-meta">
+                <span class="country-selector-code">02</span>
+                <span class="country-selector-chevron" aria-hidden="true">→</span>
+              </span>
             </button>
 
-            <button type="button" class="country-card country-card--interactive" data-country-id="za" role="listitem" aria-pressed="false">
-              <span class="k">Jurisdiction 03 · Regional Standards &amp; Scale</span>
-              <div class="country-card-head">
-                <div class="country-title-wrap">
-                  <svg class="country-flag" viewBox="0 0 32 22" width="32" height="22" aria-hidden="true">
+            <button type="button" class="country-selector-btn" id="country-tab-za" data-country-id="za" role="tab" aria-selected="false" aria-controls="country-panel-za" tabindex="-1">
+              <span class="country-selector-main">
+                <span class="country-flag-frame" aria-hidden="true">
+                  <svg class="country-flag country-flag--xl" viewBox="0 0 32 22" width="52" height="36" aria-hidden="true">
                     <rect width="32" height="22" fill="#001489"/>
                     <rect width="32" height="11" fill="#E03C31"/>
                     <polygon points="0,0 14,11 0,22" fill="#000000"/>
@@ -266,15 +288,41 @@
                     <polyline points="0,0 13.5,11 0,22" fill="none" stroke="#007749" stroke-width="2.6"/>
                     <line x1="12.5" y1="11" x2="32" y2="11" stroke="#007749" stroke-width="4.2"/>
                   </svg>
-                  <h4>South Africa</h4>
-                </div>
-                <span class="country-card-arrow" aria-hidden="true">→</span>
-              </div>
-              <p>Cross-continental TVET competency benchmarking, master trainer standards, quality assurance systems, and packaging of the AWTD Replication Kit.</p>
+                </span>
+                <span class="country-selector-copy">
+                  <span class="country-selector-name">South Africa</span>
+                  <span class="country-selector-sub">Regional Standards &amp; Scale</span>
+                </span>
+              </span>
+              <span class="country-selector-meta">
+                <span class="country-selector-code">03</span>
+                <span class="country-selector-chevron" aria-hidden="true">→</span>
+              </span>
             </button>
           </div>
 
-          <div class="country-detail-banner" id="countryDetailBanner" hidden aria-live="polite"></div>
+          <div class="country-detail-stage" aria-live="polite">
+            <div class="country-detail-panel is-active" id="country-panel-us" data-country-panel="us" role="tabpanel" aria-labelledby="country-tab-us">
+              <span class="country-detail-kicker">Jurisdiction 01 · Corporate &amp; Fiduciary Seat</span>
+              <h4>United States</h4>
+              <p>Board governance, corporate compliance for Africa Workforce Training &amp; Development, Inc., international donor stewardship, and diaspora institutional partnerships.</p>
+              <a class="country-detail-link" href="leadership.html">View details →</a>
+            </div>
+
+            <div class="country-detail-panel" id="country-panel-ng" data-country-panel="ng" role="tabpanel" aria-labelledby="country-tab-ng" hidden>
+              <span class="country-detail-kicker">Jurisdiction 02 · Pilot Operations</span>
+              <h4>Nigeria (<span data-config="pilot-cities">Abuja</span>)</h4>
+              <p>Launch site for the March 2027 Abuja pilot cohort (Electrical and Welding), employer advisory coalitions, and NBTE/regulatory qualification alignment.</p>
+              <a class="country-detail-link" href="pilot.html">View details →</a>
+            </div>
+
+            <div class="country-detail-panel" id="country-panel-za" data-country-panel="za" role="tabpanel" aria-labelledby="country-tab-za" hidden>
+              <span class="country-detail-kicker">Jurisdiction 03 · Regional Standards &amp; Scale</span>
+              <h4>South Africa</h4>
+              <p>Cross-continental TVET competency benchmarking, master trainer standards, quality assurance systems, and packaging of the AWTD Replication Kit.</p>
+              <a class="country-detail-link" href="model.html">View details →</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -285,7 +333,6 @@
     <div class="wrap">
       <div class="sec-head sec-head--stacked">
         <h2 class="h-sec" id="heading-model">The model</h2>
-        <p class="lead">Industry-led, competency-based, and measured on outcomes—showing employers how the programme is designed, assessed, and moves graduates from training into work.</p>
       </div>
 
       <div class="why-landscape-top" id="problem">
@@ -293,10 +340,17 @@
           <p class="lead" style="margin-top:0">Africa's education system and its employers are not speaking. Nigeria's TVET enrolment sits below 10% of tertiary education, while employers report graduates who lack hands-on skills, safety culture, and work-readiness. The bridge between academic training and real employment is broken.</p>
         </div>
 
-        <div class="problem-callout">
-          <span class="problem-callout-label">Nigeria Tertiary System Benchmark</span>
-          <strong>&lt;10%</strong>
-          <p>Share of tertiary enrolment in technical and vocational education, despite acute technician shortages across power, manufacturing, transport, and infrastructure.</p>
+        <div class="problem-callout problem-callout--landscape">
+          <div class="problem-callout-metric">
+            <span class="problem-callout-label">Nigeria Tertiary System Benchmark</span>
+            <strong>&lt;10%</strong>
+            <div class="benchmark-meter" aria-hidden="true">
+              <span class="benchmark-meter-fill"></span>
+            </div>
+          </div>
+          <div class="problem-callout-body">
+            <p>Share of tertiary enrolment in technical and vocational education, despite acute technician shortages across power, manufacturing, transport, and infrastructure.</p>
+          </div>
         </div>
       </div>
 
@@ -364,79 +418,79 @@
         <h3 class="model-subhead">Six Core Architecture Pillars</h3>
         <p class="model-sublead">Every element is engineered backward from real jobs to keep training grounded in workshop performance and measurable employer outcomes.</p>
 
-        <div class="model-bento-grid" role="list">
-        <article class="model-card" role="listitem">
-          <div>
-            <div class="model-card-head">
-              <span class="model-card-num">01</span>
-              <span class="model-card-kicker">Standards</span>
+        <div class="model-bento-grid pillars-architecture" role="list">
+          <article class="pillar-item is-selected" role="listitem" tabindex="0" aria-current="true">
+            <div class="pillar-index" aria-hidden="true">01</div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-kicker">Standards</span>
+                <span class="pillar-tag">Continuous</span>
+              </div>
+              <h3>Employer-Led Demand &amp; Standards</h3>
+              <p>Sector councils define job roles and competency checklists. Employer Advisory Groups refresh demand signals quarterly and guide practical standards.</p>
             </div>
-            <h3>Employer-Led Demand &amp; Standards</h3>
-            <p>Sector councils define job roles and competency checklists. Employer Advisory Groups refresh demand signals quarterly and guide practical standards.</p>
-          </div>
-          <span class="tag">Continuous</span>
-        </article>
+          </article>
 
-        <article class="model-card" role="listitem">
-          <div>
-            <div class="model-card-head">
-              <span class="model-card-num">02</span>
-              <span class="model-card-kicker">Hubs</span>
+          <article class="pillar-item" role="listitem" tabindex="0" aria-current="false">
+            <div class="pillar-index" aria-hidden="true">02</div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-kicker">Hubs</span>
+                <span class="pillar-tag">Workshop-first</span>
+              </div>
+              <h3>Competency-Based Training Hubs</h3>
+              <p>Short, stackable modules: an eight-week certificate programme delivering 72 contact hours (three evenings per week, 18:00 to 21:00). 70% hands-on.</p>
             </div>
-            <h3>Competency-Based Training Hubs</h3>
-            <p>Short, stackable modules: an eight-week certificate programme delivering 72 contact hours (three evenings per week, 18:00 to 21:00). 70% hands-on.</p>
-          </div>
-          <span class="tag">Workshop-first</span>
-        </article>
+          </article>
 
-        <article class="model-card" role="listitem">
-          <div>
-            <div class="model-card-head">
-              <span class="model-card-num">03</span>
-              <span class="model-card-kicker">Placement</span>
+          <article class="pillar-item" role="listitem" tabindex="0" aria-current="false">
+            <div class="pillar-index" aria-hidden="true">03</div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-kicker">Placement</span>
+                <span class="pillar-tag">Dual-track pathway</span>
+              </div>
+              <h3>Job Placement &amp; Enterprise Backing</h3>
+              <p>Graduates enter direct employer placement pipelines or receive AWTD entrepreneurship backing if not placed within three months. Paid apprenticeships are a long-term model component (not part of the Abuja pilot).</p>
             </div>
-            <h3>Job Placement &amp; Enterprise Backing</h3>
-            <p>Graduates enter direct employer placement pipelines or receive AWTD entrepreneurship backing if not placed within three months. Paid apprenticeships are a long-term model component (not part of the Abuja pilot).</p>
-          </div>
-          <span class="tag">Dual-track pathway</span>
-        </article>
+          </article>
 
-        <article class="model-card" role="listitem">
-          <div>
-            <div class="model-card-head">
-              <span class="model-card-num">04</span>
-              <span class="model-card-kicker">Mobility</span>
+          <article class="pillar-item" role="listitem" tabindex="0" aria-current="false">
+            <div class="pillar-index" aria-hidden="true">04</div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-kicker">Mobility</span>
+                <span class="pillar-tag">Nationally recognised</span>
+              </div>
+              <h3>Stackable Credentials</h3>
+              <p>Digital badges, performance portfolios, and certifications aligned to national qualifications. Learners earn a credential quickly and return to advance as needed.</p>
             </div>
-            <h3>Stackable Credentials</h3>
-            <p>Digital badges, performance portfolios, and certifications aligned to national qualifications. Learners earn a credential quickly and return to advance as needed.</p>
-          </div>
-          <span class="tag">Nationally recognised</span>
-        </article>
+          </article>
 
-        <article class="model-card" role="listitem">
-          <div>
-            <div class="model-card-head">
-              <span class="model-card-num">05</span>
-              <span class="model-card-kicker">Telemetry</span>
+          <article class="pillar-item" role="listitem" tabindex="0" aria-current="false">
+            <div class="pillar-index" aria-hidden="true">05</div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-kicker">Telemetry</span>
+                <span class="pillar-tag">Transparent</span>
+              </div>
+              <h3>QA, Data &amp; Continuous Improvement</h3>
+              <p>A live dashboard tracking completion, placement and retention. Weekly skills audits, monthly employer reviews, and anonymous learner feedback loops.</p>
             </div>
-            <h3>QA, Data &amp; Continuous Improvement</h3>
-            <p>A live dashboard tracking completion, placement and retention. Weekly skills audits, monthly employer reviews, and anonymous learner feedback loops.</p>
-          </div>
-          <span class="tag">Transparent</span>
-        </article>
+          </article>
 
-        <article class="model-card" role="listitem">
-          <div>
-            <div class="model-card-head">
-              <span class="model-card-num">06</span>
-              <span class="model-card-kicker">Scale</span>
+          <article class="pillar-item" role="listitem" tabindex="0" aria-current="false">
+            <div class="pillar-index" aria-hidden="true">06</div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-kicker">Scale</span>
+                <span class="pillar-tag">Scalable</span>
+              </div>
+              <h3>The Replication Kit</h3>
+              <p>The pilot doesn't only graduate technicians; it yields a scalable playbook of curriculum modules, assessment rubrics, instructor training materials, equipment lists, and employer MOU templates.</p>
             </div>
-            <h3>The Replication Kit</h3>
-            <p>The pilot doesn't only graduate technicians; it yields a scalable playbook of curriculum modules, assessment rubrics, instructor training materials, equipment lists, and employer MOU templates.</p>
-          </div>
-          <span class="tag">Scalable</span>
-        </article>
-      </div>
+          </article>
+        </div>
       </div>
 
       <!-- Integrated Learner Journey & Employability Assessment Steps -->
@@ -1206,6 +1260,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261209a"></script>
+<script src="js/main.js?v=20261214b"></script>
 </body>
 </html>

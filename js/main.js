@@ -1090,7 +1090,7 @@
     });
   }
 
-  /* ---- 10. Operating Locations Clickable Cards & Scalable Dropdown (Section 3.6) ---- */
+  /* ---- 10. Operating Locations Interactive Country Showcase ---- */
   function initCountryLocations() {
     var LOCATIONS = [
       {
@@ -1102,7 +1102,7 @@
       },
       {
         id: 'ng',
-        label: 'Nigeria (Abuja)',
+        label: 'Nigeria (' + AWTD_CONFIG.pilotCities + ')',
         role: 'Jurisdiction 02 · Pilot Operations',
         summary: 'Launch site for the March 2027 Abuja pilot cohort (Electrical and Welding), employer advisory coalitions, and NBTE/regulatory qualification alignment.',
         href: 'pilot.html'
@@ -1116,51 +1116,149 @@
       }
     ];
 
-    var selectEl = document.getElementById('countryLocationSelect');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.country-card--interactive'));
-    var banner = document.getElementById('countryDetailBanner');
-    if (cards.length === 0 && !selectEl) return;
+    var triggers = Array.prototype.slice.call(document.querySelectorAll('.country-selector-btn'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.country-detail-panel'));
+    var legacySelectEl = document.getElementById('countryLocationSelect');
+    var legacyCards = Array.prototype.slice.call(document.querySelectorAll('.country-card--interactive'));
+    var legacyBanner = document.getElementById('countryDetailBanner');
 
-    if (selectEl && selectEl.options.length <= 1) {
+    /* New interactive country selection showcase (Homepage About Us) */
+    if (triggers.length > 0 && panels.length > 0) {
+      var activeId = null;
+
+      function activateCountry(countryId, animate) {
+        if (!countryId) return;
+        activeId = countryId;
+
+        triggers.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-country-id') === countryId;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          btn.setAttribute('tabindex', isMatch ? '0' : '-1');
+        });
+
+        panels.forEach(function (panel) {
+          var isMatch = panel.getAttribute('data-country-panel') === countryId;
+          if (isMatch) {
+            panel.hidden = false;
+            panel.classList.remove('is-revealing');
+            if (animate) {
+              /* Force reflow so CSS reveal animation replays smoothly */
+              void panel.offsetWidth;
+            }
+            panel.classList.add('is-active', 'is-revealing');
+          } else {
+            panel.classList.remove('is-active', 'is-revealing');
+            panel.hidden = true;
+          }
+        });
+      }
+
+      triggers.forEach(function (btn, index) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-country-id');
+          if (id !== activeId) {
+            activateCountry(id, true);
+          }
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          var nextIdx = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            nextIdx = (index + 1) % triggers.length;
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            nextIdx = (index - 1 + triggers.length) % triggers.length;
+          } else if (e.key === 'Home') {
+            nextIdx = 0;
+          } else if (e.key === 'End') {
+            nextIdx = triggers.length - 1;
+          }
+          if (nextIdx !== null) {
+            e.preventDefault();
+            var targetBtn = triggers[nextIdx];
+            targetBtn.focus();
+            activateCountry(targetBtn.getAttribute('data-country-id'), true);
+          }
+        });
+      });
+
+      /* Initialize with first country active so only one description displays at a time */
+      var initialBtn = triggers.find(function (b) { return b.classList.contains('is-active'); }) || triggers[0];
+      if (initialBtn) {
+        activateCountry(initialBtn.getAttribute('data-country-id'), false);
+      }
+      return;
+    }
+
+    /* Fallback for any other page using legacy country cards */
+    if (legacyCards.length === 0 && !legacySelectEl) return;
+
+    if (legacySelectEl && legacySelectEl.options.length <= 1) {
       LOCATIONS.forEach(function (loc) {
         var opt = document.createElement('option');
         opt.value = loc.id;
         opt.textContent = loc.label;
-        selectEl.appendChild(opt);
+        legacySelectEl.appendChild(opt);
       });
     }
 
     function selectCountry(countryId) {
       var match = LOCATIONS.find(function (l) { return l.id === countryId; });
-      cards.forEach(function (card) {
+      legacyCards.forEach(function (card) {
         var isMatch = card.getAttribute('data-country-id') === countryId;
         card.classList.toggle('is-selected', isMatch);
         card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       });
-      if (selectEl && match) {
-        selectEl.value = match.id;
+      if (legacySelectEl && match) {
+        legacySelectEl.value = match.id;
       }
-      if (banner && match) {
-        banner.hidden = false;
-        banner.innerHTML =
+      if (legacyBanner && match) {
+        legacyBanner.hidden = false;
+        legacyBanner.innerHTML =
           '<strong>' + match.label + ' — ' + match.role + ':</strong> ' + match.summary +
           ' <a href="' + match.href + '" style="color:var(--forest);font-weight:700;margin-left:6px;text-decoration:underline">View details →</a>';
       }
     }
 
-    cards.forEach(function (card) {
+    legacyCards.forEach(function (card) {
       card.addEventListener('click', function () {
         selectCountry(card.getAttribute('data-country-id'));
       });
     });
 
-    if (selectEl) {
-      selectEl.addEventListener('change', function () {
-        if (selectEl.value) {
-          selectCountry(selectEl.value);
+    if (legacySelectEl) {
+      legacySelectEl.addEventListener('change', function () {
+        if (legacySelectEl.value) {
+          selectCountry(legacySelectEl.value);
         }
       });
     }
+  }
+
+  /* ---- 10b. Six Core Architectural Pillars Interactive Focus ---- */
+  function initArchitecturalPillars() {
+    var pillars = Array.prototype.slice.call(document.querySelectorAll('.pillars-architecture .pillar-item'));
+    if (pillars.length === 0) return;
+
+    function selectPillar(target) {
+      pillars.forEach(function (item) {
+        var isMatch = item === target;
+        item.classList.toggle('is-selected', isMatch);
+        item.setAttribute('aria-current', isMatch ? 'true' : 'false');
+      });
+    }
+
+    pillars.forEach(function (item) {
+      item.addEventListener('click', function () {
+        selectPillar(item);
+      });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectPillar(item);
+        }
+      });
+    });
   }
 
   /* ---- 11. Section 4.3 Blue Theme Meeting Variations & Side-by-Side Comparison ---- */
@@ -1193,6 +1291,11 @@
     var activeTheme = 'medium';
 
     try {
+      /* Reset any pre-approval localStorage theme choice once so Medium Blue is the active default */
+      if (!localStorage.getItem('awtd-blue-theme-approved-medium')) {
+        localStorage.setItem('awtd-blue-theme', 'medium');
+        localStorage.setItem('awtd-blue-theme-approved-medium', '1');
+      }
       var params = new URLSearchParams(window.location.search);
       var qTheme = params.get('theme');
       if (qTheme && THEMES[qTheme]) {
@@ -1400,6 +1503,7 @@
     initInquiryForm();
     initPortalForms();
     initCountryLocations();
+    initArchitecturalPillars();
     initBlueThemeMeetingController();
     initDataProtectionModal();
     initAnimations();
