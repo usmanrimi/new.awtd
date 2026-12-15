@@ -1000,7 +1000,7 @@
     var rowContainers =
       '.pilot-specs, .coalition-list, .publication-list, .pathway-list';
     var staggerGroups = document.querySelectorAll(
-      '.grid, .why-landscape-table, .model-grid, .model-bento-grid, .model-steps, .tracks-grid, .stats, .telemetry-grid, ' +
+      '.grid, .why-landscape-table, .model-grid, .model-bento-grid, .pillars-tier, .principles-track, .model-steps, .tracks-grid, .stats, .telemetry-grid, ' +
       '.leadership-editorial-grid, .roadmap-timeline, .phases, .pipeline-track, .journey, .eag-strip, .logos, ' +
       '.papers-grid, ' + rowContainers
     );
@@ -1256,7 +1256,9 @@
 
   /* ---- 10b. Six Core Architectural Pillars Interactive Focus ---- */
   function initArchitecturalPillars() {
-    var pillars = Array.prototype.slice.call(document.querySelectorAll('.pillars-architecture .pillar-item'));
+    var pillars = Array.prototype.slice.call(
+      document.querySelectorAll('.pillars-architecture .pillar-item, .pillars-cascade .pillar-step')
+    );
     if (pillars.length === 0) return;
 
     function selectPillar(target) {
@@ -1277,6 +1279,83 @@
           selectPillar(item);
         }
       });
+    });
+  }
+
+  /* ---- 10c. Operating Principles Kinetic Horizontal Showcase ---- */
+  function initOperatingPrinciplesShowcase() {
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.principles-section'));
+    sections.forEach(function (section) {
+      var track = section.querySelector('.principles-track');
+      var slides = Array.prototype.slice.call(section.querySelectorAll('.principle-slide'));
+      var pills = Array.prototype.slice.call(section.querySelectorAll('[data-principle-goto]'));
+      var prevBtn = section.querySelector('[data-principles-prev]');
+      var nextBtn = section.querySelector('[data-principles-next]');
+      if (!track || slides.length === 0) return;
+
+      var activeIndex = 0;
+
+      function setActive(idx, shouldScroll) {
+        activeIndex = (idx + slides.length) % slides.length;
+        slides.forEach(function (sl, i) {
+          sl.classList.toggle('is-active', i === activeIndex);
+        });
+        pills.forEach(function (pill, i) {
+          var isMatch = i === activeIndex;
+          pill.classList.toggle('is-active', isMatch);
+          pill.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        if (shouldScroll) {
+          var targetSlide = slides[activeIndex];
+          if (targetSlide) {
+            track.scrollTo({
+              left: Math.max(0, targetSlide.offsetLeft - 4),
+              behavior: 'smooth'
+            });
+          }
+        }
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          setActive(parseInt(pill.getAttribute('data-principle-goto'), 10) || 0, true);
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          setActive(activeIndex - 1, true);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          setActive(activeIndex + 1, true);
+        });
+      }
+
+      slides.forEach(function (slide, idx) {
+        slide.addEventListener('click', function () {
+          setActive(idx, true);
+        });
+      });
+
+      var scrollTimer = null;
+      track.addEventListener('scroll', function () {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          var closestIdx = 0;
+          var closestDist = Infinity;
+          slides.forEach(function (sl, i) {
+            var dist = Math.abs(sl.offsetLeft - track.scrollLeft);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestIdx = i;
+            }
+          });
+          setActive(closestIdx, false);
+        }, 90);
+      }, { passive: true });
     });
   }
 
@@ -1523,6 +1602,7 @@
     initPortalForms();
     initCountryLocations();
     initArchitecturalPillars();
+    initOperatingPrinciplesShowcase();
     initBlueThemeMeetingController();
     initDataProtectionModal();
     initAnimations();

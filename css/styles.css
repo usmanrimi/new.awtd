@@ -6259,12 +6259,577 @@ section.band.reveal {
   margin-top: clamp(44px, 5.5vw, 64px);
 }
 
+/* ==========================================================================
+   TARGETED UI/UX REFINEMENT: STEPPED ARCHITECTURAL PILLARS,
+   KINETIC OPERATING PRINCIPLES SHOWCASE & TRAINING TRACKS LOGO WATERMARK
+   ========================================================================== */
+
+/* 1. Six Core Architectural Pillars — Stepped Blueprint Cascade */
+.pillars-showcase-block {
+  position: relative;
+}
+
+.pillars-cascade-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  margin-bottom: clamp(18px, 2.5vw, 32px);
+}
+
+.pillars-cascade-spacer {
+  grid-column: span 2;
+}
+
+.pillars-cascade-intro {
+  grid-column: 3;
+  padding-left: clamp(14px, 2vw, 24px);
+}
+
+.pillars-cascade-intro .model-subhead,
+.pillars-cascade-intro .h-sec {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.pillars-cascade-intro .model-sublead {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  margin-bottom: 0;
+}
+
+.pillars-cascade {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4.5vw, 56px);
+}
+
+.pillars-tier {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+}
+
+.pillar-step {
+  position: relative;
+  padding: 0 clamp(18px, 2.4vw, 30px) 22px clamp(14px, 2vw, 24px);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.35s ease, transform 0.35s var(--ease-out);
+  border-radius: 10px;
+}
+
+.pillar-step:first-child {
+  padding-left: 0;
+}
+
+.pillar-step:hover,
+.pillar-step.is-selected {
+  background: linear-gradient(180deg, rgba(var(--brand-rgb), 0.05) 0%, rgba(var(--brand-rgb), 0.01) 100%);
+}
+
+.pillar-step-num {
+  font-family: var(--f-disp);
+  font-size: clamp(2.35rem, 3.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(var(--brand-rgb), 0.42);
+  margin-bottom: 12px;
+  user-select: none;
+  transition: color 0.32s ease, transform 0.34s var(--ease-out);
+}
+
+.pillar-step:hover .pillar-step-num,
+.pillar-step.is-selected .pillar-step-num {
+  color: var(--forest);
+  transform: translateY(-4px);
+}
+
+.pillar-step-rail {
+  position: relative;
+  height: 2px;
+  background: rgba(var(--brand-rgb), 0.24);
+  margin-bottom: 18px;
+  margin-left: calc(clamp(14px, 2vw, 24px) * -1);
+  margin-right: calc(clamp(18px, 2.4vw, 30px) * -1);
+}
+
+.pillar-step:first-child .pillar-step-rail {
+  margin-left: 0;
+}
+
+.pillar-step-rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--forest) 0%, var(--gold-bright) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.48s var(--ease-out);
+}
+
+.pillar-step:hover .pillar-step-rail::after,
+.pillar-step.is-selected .pillar-step-rail::after {
+  transform: scaleX(1);
+}
+
+.pillar-step-node {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg-canvas);
+  border: 2px solid var(--forest);
+  transform: translateY(-50%) scale(0.9);
+  transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+  z-index: 2;
+}
+
+.pillar-step:hover .pillar-step-node,
+.pillar-step.is-selected .pillar-step-node {
+  background: var(--gold-bright);
+  border-color: var(--forest);
+  transform: translateY(-50%) scale(1.25);
+  box-shadow: 0 0 0 5px rgba(var(--brand-rgb), 0.12);
+}
+
+.pillar-step-content {
+  transition: transform 0.34s var(--ease-out);
+}
+
+.pillar-step:hover .pillar-step-content,
+.pillar-step.is-selected .pillar-step-content {
+  transform: translateX(4px);
+}
+
+.pillar-step-content h3,
+.pillar-step-content h4 {
+  font-family: var(--f-disp);
+  font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.24;
+  color: var(--ink);
+  margin-bottom: 7px;
+  transition: color 0.26s ease;
+}
+
+.pillar-step:hover .pillar-step-content h3,
+.pillar-step:hover .pillar-step-content h4,
+.pillar-step.is-selected .pillar-step-content h3,
+.pillar-step.is-selected .pillar-step-content h4 {
+  color: var(--forest);
+}
+
+.pillar-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.pillar-step-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--forest);
+}
+
+.pillar-step-dot {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.pillar-step-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.pillar-step-content p {
+  font-size: 0.91rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Desktop Stepped Cascade Offsets & Vertical Architectural Connectors */
+@media (min-width: 960px) {
+  .pillars-tier--first {
+    margin-top: -72px;
+  }
+  .pillars-tier .pillar-step:nth-child(1) {
+    margin-top: 0;
+  }
+  .pillars-tier .pillar-step:nth-child(2) {
+    margin-top: 58px;
+  }
+  .pillars-tier .pillar-step:nth-child(3) {
+    margin-top: 116px;
+  }
+  .pillars-tier .pillar-step:not(:last-child) .pillar-step-rail::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 1.5px;
+    height: 60px;
+    background: rgba(var(--brand-rgb), 0.24);
+  }
+}
+
+@media (max-width: 959px) {
+  .pillars-cascade-header {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+  .pillars-cascade-spacer {
+    display: none;
+  }
+  .pillars-cascade-intro {
+    grid-column: 1;
+    padding-left: 0;
+  }
+  .pillars-tier {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .pillar-step,
+  .pillar-step:first-child {
+    padding: 0 8px 16px;
+  }
+  .pillar-step-rail,
+  .pillar-step:first-child .pillar-step-rail {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .pillars-tier {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* 2. Operating Principles — Kinetic Typography Horizontal Showcase */
+.principles-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.principles-header .h-sec {
+  margin-bottom: 0;
+}
+
+.principles-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.principles-index-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+}
+
+.principles-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.principles-pill:hover {
+  color: var(--forest);
+}
+
+.principles-pill.is-active {
+  background: var(--forest);
+  color: #FFFFFF;
+}
+
+.principles-arrows {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.principles-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--forest);
+  background: #FFFFFF;
+  color: var(--forest);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-out), border-color 0.22s ease;
+}
+
+.principles-arrow:hover {
+  background: var(--forest);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.principles-viewport {
+  position: relative;
+}
+
+.principles-viewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 68px;
+  background: linear-gradient(90deg, transparent 0%, var(--bg-stone) 92%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.band--light .principles-viewport::after {
+  background: linear-gradient(90deg, transparent 0%, var(--bg-stone) 92%);
+}
+
+.principles-track {
+  display: flex;
+  gap: clamp(16px, 2vw, 26px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 10px 48px 18px 2px;
+  scrollbar-width: none;
+}
+
+.principles-track::-webkit-scrollbar {
+  display: none;
+}
+
+.principle-slide {
+  flex: 0 0 clamp(300px, 42vw, 490px);
+  min-height: 315px;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: clamp(26px, 3.2vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #FFFFFF 0%, var(--bg-sage) 100%);
+  border: 1.5px solid rgba(var(--brand-rgb), 0.16);
+  box-shadow: 0 10px 28px rgba(var(--brand-rgb), 0.06);
+  transition: transform 0.42s var(--ease-out), box-shadow 0.42s var(--ease-out), border-color 0.3s ease;
+}
+
+.principle-slide:hover,
+.principle-slide.is-active {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(var(--brand-rgb), 0.14);
+  border-color: var(--forest);
+}
+
+.principle-slide--featured {
+  background: linear-gradient(138deg, var(--bg-forest-deep) 0%, var(--forest) 58%, var(--forest-mid) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.principle-slide--featured:hover,
+.principle-slide--featured.is-active {
+  border-color: var(--gold-bright);
+  box-shadow: 0 24px 48px rgba(var(--brand-deep-rgb), 0.28);
+}
+
+.principle-kinetic-stage {
+  position: relative;
+  min-height: 102px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.principle-ghost-num {
+  font-family: var(--f-disp);
+  font-size: clamp(4.2rem, 6.4vw, 6.2rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: rgba(var(--brand-rgb), 0.14);
+  transition: transform 0.55s var(--ease-out), color 0.35s ease;
+}
+
+.principle-slide--featured .principle-ghost-num {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.principle-kinetic-word {
+  font-family: var(--f-disp);
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: rgba(var(--brand-rgb), 0.2);
+  transform: translateX(0);
+  transition: transform 0.6s var(--ease-out), color 0.35s ease;
+}
+
+.principle-slide--featured .principle-kinetic-word {
+  color: rgba(240, 180, 41, 0.28);
+}
+
+.principle-slide:hover .principle-ghost-num,
+.principle-slide.is-active .principle-ghost-num {
+  transform: translateY(-4px) scale(1.04);
+  color: rgba(var(--brand-rgb), 0.24);
+}
+
+.principle-slide--featured:hover .principle-ghost-num,
+.principle-slide--featured.is-active .principle-ghost-num {
+  color: rgba(255, 255, 255, 0.26);
+}
+
+.principle-slide:hover .principle-kinetic-word,
+.principle-slide.is-active .principle-kinetic-word {
+  transform: translateX(-8px);
+  color: rgba(var(--brand-rgb), 0.38);
+}
+
+.principle-slide--featured:hover .principle-kinetic-word,
+.principle-slide--featured.is-active .principle-kinetic-word {
+  color: rgba(240, 180, 41, 0.52);
+}
+
+.principle-step-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--forest);
+  margin-bottom: 8px;
+}
+
+.principle-slide--featured .principle-step-label {
+  color: var(--gold-bright);
+}
+
+.principle-slide-body h3 {
+  font-size: clamp(1.24rem, 1.8vw, 1.52rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.principle-slide--featured .principle-slide-body h3 {
+  color: #FFFFFF;
+}
+
+.principle-slide-body p {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.principle-slide--featured .principle-slide-body p {
+  color: var(--ink-muted-dark);
+}
+
+@media (max-width: 680px) {
+  .principle-slide {
+    flex: 0 0 86vw;
+    min-height: 280px;
+  }
+  .principles-viewport::after {
+    width: 32px;
+  }
+}
+
+/* 3. Training Tracks — Large Subtle Uncropped AWTD Logo Watermark Behind Pilot 1 & 2 */
+#tracks {
+  position: relative;
+  overflow: hidden;
+}
+
+#tracks > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+#tracks::before {
+  content: '';
+  position: absolute;
+  top: clamp(72px, 8vw, 128px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(300px, 48vw, 600px);
+  aspect-ratio: 1 / 1;
+  background-image: url('../04%20Logos/awtd-logo-transparent.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.085;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#tracks .workshop-feature-item,
+#tracks .track-spotlight {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
 /* ---- Reduced Motion Accessibility Override ---- */
 @media (prefers-reduced-motion: reduce) {
   .hero-wave-accent,
   .country-detail-panel.is-revealing {
     animation: none !important;
   }
+  .pillar-step,
+  .pillar-step-rail::after,
+  .pillar-step-num,
+  .pillar-step-content,
+  .principle-slide,
+  .principle-ghost-num,
+  .principle-kinetic-word,
   .pillars-architecture .pillar-item::before,
   .pillars-architecture .pillar-body,
   .pillars-architecture .pillar-index,
